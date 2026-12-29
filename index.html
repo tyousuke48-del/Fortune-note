@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="application-name" content="運勢ノート">
+  <meta name="apple-mobile-web-app-title" content="運勢ノート">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#fbf7f0">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.json">
+  <title>陽だまりの運勢ノート 2027</title>
+  <style>
+    :root {
+      --bg: #fbf7f0;
+      --surface: #fffdf9;
+      --surface-soft: #f4eee4;
+      --border: #e5dacb;
+      --text: #332922;
+      --text-sub: #6b5b4e;
+      --sage: #5c836f;
+      --sage-soft: #eaf2ee;
+      --amber: #c08344;
+      --amber-soft: #fdf3e7;
+      --rose: #c77b82;
+      --rose-soft: #fceef0;
+      --shadow: 0 4px 18px rgba(84, 65, 48, 0.06);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 16px 14px 48px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ヘッダー */
+    header {
+      text-align: center;
+      padding: 12px 6px 14px;
+    }
+
+    .app-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sage);
+      background: var(--sage-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .profile-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 6px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--text-sub);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    /* 上部クイックサマリー */
+    .quick-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .q-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .q-label {
+      font-size: 10.5px;
+      color: var(--text-sub);
+      margin-bottom: 2px;
+    }
+
+    .q-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    /* タブ */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(84, 65, 48, 0.08);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* カード */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .theme-text {
+      font-size: 14px;
+      color: var(--text);
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    /* カラー・数字・方位 */
+    .color-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+
+    /* おみくじ */
+    .omikuji-btn {
+      width: 100%;
+      border: none;
+      background: var(--sage);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .omikuji-btn:active {
+      transform: scale(0.98);
+    }
+
+    .omikuji-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--rose-soft);
+      color: var(--text);
+      font-size: 13.5px;
+      text-align: center;
+      display: none;
+    }
+
+    .omikuji-box.show {
+      display: block;
+    }
+
+    /* ご自愛チェック */
+    .progress-wrap {
+      background: var(--surface-soft);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--sage);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .check-item.done {
+      background: var(--sage-soft);
+      border-color: rgba(92, 131, 111, 0.4);
+      color: var(--text-sub);
+    }
+
+    .check-item.done .check-text {
+      text-decoration: line-through;
+    }
+
+    .checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: #fff;
+      flex-shrink: 0;
+      background: #fff;
+    }
+
+    .check-item.done .checkbox {
+      background: var(--sage);
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* 月別マップ */
+    .hl-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hl-box {
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 12.5px;
+    }
+
+    .hl-win {
+      background: var(--sage-soft);
+      border: 1px solid rgba(92, 131, 111, 0.35);
+    }
+
+    .hl-warn {
+      background: var(--amber-soft);
+      border: 1px solid rgba(192, 131, 68, 0.35);
+    }
+
+    .month-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .m-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: 12px;
+      border-left: 4px solid var(--border);
+      font-size: 13px;
+    }
+
+    .m-item.win { border-left-color: var(--sage); background: var(--sage-soft); }
+    .m-item.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+
+    .m-num {
+      font-weight: 800;
+      min-width: 38px;
+      color: var(--text);
+    }
+
+    /* モーダル */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(51, 41, 34, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+    }
+
+    .modal h2 {
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      border: none;
+      background: var(--sage);
+      color: #fff;
+      font-weight: 700;
+      padding: 11px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-cancel {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="app-label">☀️ 2027年 パーソナルガイド</div>
+    <h1>陽だまりの運勢ノート</h1>
+    <button class="profile-pill" onclick="openModal()" id="profileSummary">
+      1978/01/28・AB型 ▾ 変更
+    </button>
+  </header>
+
+  <div class="quick-bar">
+    <div class="q-item">
+      <div class="q-label">心地よい色</div>
+      <div class="q-val" id="qColor">ブルー系</div>
+    </div>
+    <div class="q-item">
+      <div class="q-label">お守り数字</div>
+      <div class="q-val" id="qNum">4 / 11 / 22</div>
+    </div>
+    <div class="q-item">
+      <div class="q-label">吉方位</div>
+      <div class="q-val" id="qDir">北・南・東</div>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('overview', this)">概要</button>
+    <button class="tab-btn" onclick="switchTab('check', this)">ご自愛チェック</button>
+    <button class="tab-btn" onclick="switchTab('months', this)">月別マップ</button>
+  </nav>
+
+  <!-- 概要タブ -->
+  <section id="tab-overview" class="panel active">
+    <div class="card">
+      <div class="card-title">2027年のテーマ</div>
+      <div class="theme-text" id="themeText"></div>
+      <div class="tag-row" id="specTags"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">心地よい色・ラッキーカラー</div>
+      <div class="color-list" id="colorList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">今日のひとことおみくじ</div>
+      <button class="omikuji-btn" onclick="drawOmikuji()">🌸 今日のやさしい言葉をひく</button>
+      <div class="omikuji-box" id="omikujiBox"></div>
+    </div>
+  </section>
+
+  <!-- ご自愛チェックタブ -->
+  <section id="tab-check" class="panel">
+    <div class="card">
+      <div class="card-title">
+        <span>毎日のご自愛・開運アクション</span>
+        <button class="reset-link" onclick="resetChecks()">リセット</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="checklist" id="checklist"></div>
+    </div>
+  </section>
+
+  <!-- 月別マップタブ -->
+  <section id="tab-months" class="panel">
+    <div class="card">
+      <div class="card-title">2027年の月別リズム</div>
+      <div class="hl-row">
+        <div class="hl-box hl-win">
+          <strong>★ 勝負月</strong><br>
+          <span id="winMonthsText">5月・9月</span>
+        </div>
+        <div class="hl-box hl-warn">
+          <strong>△ 休息・注意月</strong><br>
+          <span id="warnMonthsText">7月・11月</span>
+        </div>
+      </div>
+      <div class="month-list" id="monthList"></div>
+    </div>
+  </section>
+
+  <footer>あなたのペースで、心地よい2027年を。</footer>
+
+  <!-- プロフィール変更モーダル -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <h2>生年月日・血液型を変更</h2>
+      <div class="field">
+        <label for="birthInput">生年月日</label>
+        <input type="date" id="birthInput" value="1978-01-28">
+      </div>
+      <div class="field">
+        <label for="bloodInput">血液型</label>
+        <select id="bloodInput">
+          <option value="A">A型</option>
+          <option value="B">B型</option>
+          <option value="O">O型</option>
+          <option value="AB" selected>AB型</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">キャンセル</button>
+        <button class="btn-primary" onclick="saveProfile()">この内容で見る</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PROFILE_KEY = 'hidamari_profile_2027';
+    const DEFAULT_PROFILE = { birth: '1978-01-28', blood: 'AB' };
+
+    const ZODIAC_SIGN = [
+      { name: '山羊座', end: [1, 19] }, { name: '水瓶座', end: [2, 18] },
+      { name: '魚座', end: [3, 20] }, { name: '牡羊座', end: [4, 19] },
+      { name: '牡牛座', end: [5, 20] }, { name: '双子座', end: [6, 21] },
+      { name: '蟹座', end: [7, 22] }, { name: '獅子座', end: [8, 22] },
+      { name: '乙女座', end: [9, 22] }, { name: '天秤座', end: [10, 23] },
+      { name: '蠍座', end: [11, 22] }, { name: '射手座', end: [12, 21] },
+      { name: '山羊座', end: [12, 31] }
+    ];
+
+    const ETO = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+    const KYUSEI = ['','一白水星','二黒土星','三碧木星','四緑木星','五黄土星','六白金星','七赤金星','八白土星','九紫火星'];
+
+    const PERSONAL_YEAR_THEMES = {
+      1: { theme: '新しい種をまく、軽やかなスタートの年。直感で一歩踏み出すと道が開けます。', colors: [['#1d4ed8','ブルー（始動と直感）'],['#e11d48','コーラルレッド（行動力）'],['#e2e8f0','ホワイト（リセット）']], shortColor: 'ブルー系' },
+      2: { theme: '人とのご縁と調和を育む年。焦らず耳を傾け、心地よい繋がりを大切に。', colors: [['#f472b6','ダスティピンク（優しさ）'],['#cbd5e1','パールホワイト（調和）'],['#5c836f','セージグリーン（安心）']], shortColor: 'ピンク系' },
+      3: { theme: '遊び心と表現が輝く年。楽しいアイデアを形にして周囲と分かち合いましょう。', colors: [['#f59e0b','ウォームアンバー（喜び）'],['#38bdf8','スカイブルー（自由）'],['#fde68a','クリームイエロー（笑顔）']], shortColor: 'アンバー系' },
+      4: { theme: '構想を現実のシステムにし、遊び心と基盤を整える年。毎日の小さな習慣が力になります。', colors: [['#1d4ed8','ネイビー / ブルー（直感と集中）'],['#cbd5e1','シルバー / グレー（洗練と変換）'],['#92400e','アースカラー（基盤と安定）']], shortColor: 'ブルー系' },
+      5: { theme: '変化の風が吹き、世界が広がる年。身軽に新しい環境や学びを楽しんで。', colors: [['#0ea5e9','ターコイズ（風と変化）'],['#65a30d','フレッシュグリーン（成長）'],['#cbd5e1','シルバー（柔軟性）']], shortColor: 'ターコイズ' },
+      6: { theme: '大切な人や自分自身を愛で満たす年。暮らしや心を温かく整えるほど幸運が巡ります。', colors: [['#c77b82','ローズピンク（愛情）'],['#5c836f','セージグリーン（癒し）'],['#f5e6d3','アイボリー（安らぎ）']], shortColor: 'ローズ系' },
+      7: { theme: '静かに内面を深め、知恵を磨く年。一人の時間と深い呼吸がインスピレーションを呼びます。', colors: [['#4f46e5','インディゴ（静寂と洞察）'],['#94a3b8','スレートグレー（冷静）'],['#7c3aed','ラベンダー（癒し）']], shortColor: 'インディゴ' },
+      8: { theme: 'これまでの努力が実り、大きな豊かさを受け取る年。自信を持って分かち合いましょう。', colors: [['#b45309','ゴールド / アンバー（実り）'],['#334155','チャコール（信頼）'],['#991b1b','ボルドー（情熱）']], shortColor: 'ゴールド系' },
+      9: { theme: '一つのサイクルを優しく結び、次のステージへ向けて手放しと感謝を行う年。', colors: [['#64748b','ミストグレー（浄化）'],['#a78bfa','ライラック（統合）'],['#f5efe6','生成り（余白）']], shortColor: 'ライラック' }
+    };
+
+    const OMIKUJI_LIST = [
+      '今日は「7〜8割できたらOK」でいこう。余白があるほど、いい流れが入ってきます。',
+      '温かい飲み物をひと口飲んで、肩の力をふわっと抜いてみてくださいね。',
+      'あなたの「面白い！」という感覚が、いちばん確かなコンパスです。',
+      '小さな工夫ひとつが、今日の暮らしや仕事をぐっと楽にしてくれます。',
+      '深い呼吸を3回。巡りが整うと、心も頭もすっきり軽くなります。',
+      'うまく進まない時は、いったんお休みして大丈夫。整える時間にも価値があります。',
+      '今日出会う何気ない言葉や景色の中に、次のヒントが隠れていそうです。'
+    ];
+
+    const DEFAULT_ACTIONS = [
+      { id: 'c1', text: '呼吸と身体の巡りをリセット' },
+      { id: 'c2', text: '身体を温める食材＋胃腸に余白' },
+      { id: 'c3', text: '愛用の道具とデジタルを整理' },
+      { id: 'c4', text: 'アイデアは小さく外にシェア' }
+    ];
+
+    const MONTH_DATA = [
+      { m: '1月', desc: '始動・誕生月。年間の設計図を描く', type: '' },
+      { m: '2月', desc: '本格始動。試作品を動かしてみる', type: '' },
+      { m: '3月', desc: '広がりと交流。新しいヒントを得る', type: '' },
+      { m: '4月', desc: '足場固め。環境と体調を整える', type: '' },
+      { m: '5月', desc: '勝負月。集中と具現化の好調期', type: 'win' },
+      { m: '6月', desc: '調和。作ったものを周囲へ共有', type: '' },
+      { m: '7月', desc: '注意月。疲労回復と余白を優先', type: 'warn' },
+      { m: '8月', desc: '再設計。テーマを絞り込み調整', type: '' },
+      { m: '9月', desc: '勝負月。成果と発信・決断の最適期', type: 'win' },
+      { m: '10月', desc: '定着。仕組みや収支を可視化する', type: '' },
+      { m: '11月', desc: '注意月。独断を避け周囲と確認', type: 'warn' },
+      { m: '12月', desc: '統合。整理しながら翌年の種まき', type: '' }
+    ];
+
+    function getZodiac(month, day) {
+      for (const z of ZODIAC_SIGN) {
+        if (month < z.end[0] || (month === z.end[0] && day <= z.end[1])) return z.name;
+      }
+      return '山羊座';
+    }
+
+    function getKyusei(year, month, day) {
+      const kYear = (month < 2 || (month === 2 && day < 4)) ? year - 1 : year;
+      let sum = String(kYear).split('').reduce((a, b) => a + Number(b), 0);
+      while (sum >= 10) sum = String(sum).split('').reduce((a, b) => a + Number(b), 0);
+      let num = 11 - sum;
+      if (num > 9) num -= 9;
+      return KYUSEI[num];
+    }
+
+    function reduceNumber(n, keepMaster = false) {
+      while (n >= 10) {
+        if (keepMaster && (n === 11 || n === 22 || n === 33)) return n;
+        n = String(n).split('').reduce((a, b) => a + Number(b), 0);
+      }
+      return n;
+    }
+
+    function getProfile() {
+      try {
+        return JSON.parse(localStorage.getItem(PROFILE_KEY)) || DEFAULT_PROFILE;
+      } catch {
+        return DEFAULT_PROFILE;
+      }
+    }
+
+    function getCheckStorageKey(profile) {
+      return `hidamari_checks_${profile.birth}_${profile.blood}`;
+    }
+
+    function render() {
+      const profile = getProfile();
+      const [y, m, d] = profile.birth.split('-').map(Number);
+
+      const zodiac = getZodiac(m, d);
+      const etoSeireki = ETO[(y - 4) % 12];
+      const isBeforeRisshun = (m < 2 || (m === 2 && d < 4));
+      const etoRisshun = ETO[((isBeforeRisshun ? y - 1 : y) - 4) % 12];
+      const etoLabel = etoSeireki === etoRisshun ? `${etoSeireki}年` : `${etoSeireki}/${etoRisshun}`;
+      const kyusei = getKyusei(y, m, d);
+
+      const pyRaw = 2 + 0 + 2 + 7 + String(m).split('').reduce((a,b)=>a+Number(b),0) + String(d).split('').reduce((a,b)=>a+Number(b),0);
+      const pyMaster = reduceNumber(pyRaw, true);
+      const pyBase = reduceNumber(pyMaster, false);
+      const pyLabel = pyMaster !== pyBase ? `${pyMaster}(${pyBase})` : `${pyBase}`;
+
+      const info = PERSONAL_YEAR_THEMES[pyBase] || PERSONAL_YEAR_THEMES[4];
+      const luckyNums = pyBase === 4 && pyMaster === 22 ? '4 / 11 / 22' : `${pyBase} / ${((pyBase + 3) % 9) + 1} / ${pyMaster}`;
+
+      document.getElementById('profileSummary').textContent = `${profile.birth.replace(/-/g, '/')}・${profile.blood}型 ▾ 変更`;
+      document.getElementById('qColor').textContent = info.shortColor;
+      document.getElementById('qNum').textContent = luckyNums;
+      document.getElementById('themeText').textContent = info.theme;
+
+      document.getElementById('specTags').innerHTML = [
+        zodiac, kyusei, etoLabel, `${profile.blood}型`, `数秘${pyLabel}`
+      ].map(t => `<span class="tag">${t}</span>`).join('');
+
+      document.getElementById('colorList').innerHTML = info.colors.map(
+        ([hex, label]) => `<div class="color-row"><span class="dot" style="background:${hex};"></span><span>${label}</span></div>`
+      ).join('');
+
+      // チェックリスト
+      const savedChecks = JSON.parse(localStorage.getItem(getCheckStorageKey(profile)) || '{}');
+      const listEl = document.getElementById('checklist');
+      listEl.innerHTML = DEFAULT_ACTIONS.map(item => {
+        const done = !!savedChecks[item.id];
+        return `<div class="check-item ${done ? 'done' : ''}" onclick="toggleCheck('${item.id}')">
+          <div class="checkbox">${done ? '✓' : ''}</div>
+          <span class="check-text">${item.text}</span>
+        </div>`;
+      }).join('');
+      updateProgress();
+
+      // 月別マップ
+      document.getElementById('monthList').innerHTML = MONTH_DATA.map(
+        item => `<div class="m-item ${item.type}">
+          <span class="m-num">${item.m}${item.type==='win'?'★':item.type==='warn'?'△':''}</span>
+          <span>${item.desc}</span>
+        </div>`
+      ).join('');
+    }
+
+    function updateProgress() {
+      const profile = getProfile();
+      const saved = JSON.parse(localStorage.getItem(getCheckStorageKey(profile)) || '{}');
+      const doneCount = DEFAULT_ACTIONS.filter(a => saved[a.id]).length;
+      const pct = Math.round((doneCount / DEFAULT_ACTIONS.length) * 100);
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function toggleCheck(id) {
+      const profile = getProfile();
+      const key = getCheckStorageKey(profile);
+      const saved = JSON.parse(localStorage.getItem(key) || '{}');
+      saved[id] = !saved[id];
+      localStorage.setItem(key, JSON.stringify(saved));
+      render();
+    }
+
+    function resetChecks() {
+      const profile = getProfile();
+      localStorage.removeItem(getCheckStorageKey(profile));
+      render();
+    }
+
+    function drawOmikuji() {
+      const box = document.getElementById('omikujiBox');
+      const msg = OMIKUJI_LIST[Math.floor(Math.random() * OMIKUJI_LIST.length)];
+      box.textContent = msg;
+      box.classList.add('show');
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`tab-${name}`).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function openModal() {
+      const p = getProfile();
+      document.getElementById('birthInput').value = p.birth;
+      document.getElementById('bloodInput').value = p.blood;
+      document.getElementById('modalBg').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBg').classList.remove('open');
+    }
+
+    function saveProfile() {
+      const birth = document.getElementById('birthInput').value || DEFAULT_PROFILE.birth;
+      const blood = document.getElementById('bloodInput').value || DEFAULT_PROFILE.blood;
+      localStorage.setItem(PROFILE_KEY, JSON.stringify({ birth, blood }));
+      closeModal();
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
