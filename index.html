@@ -8,10 +8,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#16213e">
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=3">
-  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=3">
-  <link rel="manifest" href="manifest.json?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=4">
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=4">
+  <link rel="manifest" href="manifest.json?v=4">
   <title>陽だまりの運勢ノート 2027</title>
   <style>
     :root {
@@ -474,6 +474,8 @@
 
     /* オープニング（スプラッシュ）画面 */
     #splashScreen {
+      pointer-events: auto;
+      touch-action: manipulation;
       position: fixed;
       inset: 0;
       z-index: 9999;
@@ -521,10 +523,35 @@
 <body>
 
   <!-- オープニング画面 -->
-  <div id="splashScreen" onclick="hideSplash()">
-    <img src="opening.jpg?v=3" alt="2027 総合運勢鑑定">
+  <div id="splashScreen" role="button" tabindex="0" aria-label="アプリを開始">
+    <img src="opening.jpg?v=4" alt="2027 総合運勢鑑定">
     <div class="splash-hint">タップでスタート</div>
   </div>
+  <script>
+    (function () {
+      var dismissed = false;
+      function dismissSplash() {
+        if (dismissed) return;
+        dismissed = true;
+        var el = document.getElementById('splashScreen');
+        if (!el) return;
+        el.classList.add('hide');
+        setTimeout(function () {
+          if (el && el.parentNode) el.style.display = 'none';
+        }, 650);
+      }
+      window.hideSplash = dismissSplash;
+      var el = document.getElementById('splashScreen');
+      if (el) {
+        el.addEventListener('click', dismissSplash, { passive: true });
+        el.addEventListener('touchend', dismissSplash, { passive: true });
+      }
+      setTimeout(dismissSplash, 2500);
+      window.addEventListener('load', function () {
+        setTimeout(dismissSplash, 1500);
+      });
+    })();
+  </script>
 
 
   <header>
@@ -799,16 +826,6 @@
       saved[id] = !saved[id];
       localStorage.setItem(key, JSON.stringify(saved));
   
-    // オープニング画面（2.5秒で自動フェードアウト／タップで即スキップ）
-    function hideSplash() {
-      const splash = document.getElementById('splashScreen');
-      if (splash && !splash.classList.contains('hide')) {
-        splash.classList.add('hide');
-      }
-    }
-    window.addEventListener('load', () => {
-      setTimeout(hideSplash, 2500);
-    });
 
     render();
     }
