@@ -8,10 +8,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#16213e">
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=5">
-  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=5">
-  <link rel="manifest" href="manifest.json?v=5">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=6">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=6">
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=6">
+  <link rel="manifest" href="manifest.json?v=6">
   <title>陽だまりの運勢ノート 2027</title>
   <style>
     :root {
@@ -605,12 +605,78 @@
       color: var(--text-sub);
       margin-top: 12px;
     }
+
+    /* 4タブ対応 */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      font-size: 11.5px;
+      padding: 9px 2px;
+      white-space: nowrap;
+    }
+
+    /* ジャンル別カード */
+    .genre-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .genre-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--sage);
+      border-radius: 14px;
+      padding: 12px 13px;
+    }
+
+    .genre-card.g-work { border-left-color: #5c836f; }
+    .genre-card.g-play { border-left-color: #c08344; }
+    .genre-card.g-money { border-left-color: #8f7245; }
+    .genre-card.g-health { border-left-color: #6b8e78; }
+    .genre-card.g-rel { border-left-color: #c77b82; }
+    .genre-card.g-env { border-left-color: #5b7896; }
+
+    .genre-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .genre-body {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .genre-tip {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--text-sub);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 6px 9px;
+      border: 1px solid var(--border);
+    }
+
   </style>
 </head>
 <body>
   <!-- オープニング画面 -->
   <div id="splashScreen" role="button" tabindex="0" aria-label="アプリを開始">
-    <img src="opening.jpg?v=5" alt="2027 総合運勢鑑定">
+    <img src="opening.jpg?v=6" alt="2027 総合運勢鑑定">
     <div class="splash-hint">タップでスタート</div>
   </div>
   <script>
@@ -675,8 +741,9 @@
 
   <nav class="tabs">
     <button class="tab-btn active" onclick="switchTab('overview', this)">概要</button>
-    <button class="tab-btn" onclick="switchTab('check', this)">ご自愛チェック</button>
-    <button class="tab-btn" onclick="switchTab('months', this)">月別マップ</button>
+    <button class="tab-btn" onclick="switchTab('genres', this)">ジャンル別</button>
+    <button class="tab-btn" onclick="switchTab('check', this)">ご自愛</button>
+    <button class="tab-btn" onclick="switchTab('months', this)">月別</button>
   </nav>
 
   <!-- 概要タブ -->
@@ -700,6 +767,18 @@
       <div class="card-title">今日のひとことおみくじ</div>
       <button class="omikuji-btn" onclick="drawOmikuji()">🌸 今日のやさしい言葉をひく</button>
       <div class="omikuji-box" id="omikujiBox"></div>
+    </div>
+  </section>
+
+
+  <!-- ジャンル別タブ -->
+  <section id="tab-genres" class="panel">
+    <div class="card">
+      <div class="card-title">2027年 ジャンル別テーマ</div>
+      <div class="empty-notice" id="genreEmptyNotice">
+        生年月日を設定すると、この保存枠専用の6ジャンル（仕事・遊び・お金・健康・人間関係・環境）の鑑定が表示されます。
+      </div>
+      <div class="genre-list" id="genreList"></div>
     </div>
   </section>
 
@@ -837,6 +916,39 @@
       9: { theme: '一つのサイクルを優しく結び、次のステージへ向けて手放しと感謝を行う年。', colors: [['#64748b','ミストグレー（浄化）'],['#a78bfa','ライラック（統合）'],['#f5efe6','生成り（余白）']], shortColor: 'ライラック' }
     };
 
+
+    const GENRE_THEMES = {
+      default4: [
+        { cls: 'g-work', icon: '💼', title: '仕事・仕組みづくり（働楽）', body: '派手な拡大よりも、手作業や判断コストを減らす仕組み化・テンプレート化が武器になります。過去の検証ログや棚卸しを資産に変え、5月・9月前後の集中期にまとめて形にすると手応えが出やすい流れです。', tip: 'ポイント：まずは迷わず回る小さな「型」を1つ完成させる' },
+        { cls: 'g-play', icon: '🎨', title: '遊び・創作・趣味（道楽）', body: '「役に立つか」より「触っていて気持ちいいか」を優先する年。キャラクターやステッカー制作、木工・アウトドア系のモチーフ、音声やローカルAIの実験など、小さなプロトタイプを気楽に増やすほど発想が冴えます。', tip: 'ポイント：完成度7〜8割で楽しんで外に出す' },
+        { cls: 'g-money', icon: '💰', title: 'お金・マネー・投資', body: 'テーマは大胆な一撃よりも守りと配分の再点検。固定費・在庫・ツール類の重複を削って余白を作り、相場や金利の動向は「判断を急がないための観察材料」として扱うのが噛み合います。', tip: 'ポイント：重複や使っていない固定費を月1つ見直す' },
+        { cls: 'g-health', icon: '🌿', title: '健康・コンディショニング', body: '「頑張る鍛錬」より巡りと回復の維持が最優先。温かい飲み物や食材、ボックスブリージング（4-4-4-4）・腹式呼吸、短時間のぶら下がりやリンパケアを「途切れない最小単位」で続けると安定します。', tip: 'ポイント：朝と夜の短いリセット習慣を途切れさせない' },
+        { cls: 'g-rel', icon: '🤝', title: '人間関係・ご縁', body: '広い集まりよりも、一対一で本音と工夫を交わせる相手との密度が上がりやすい年。相手の提案やオファーは即答せず、自分のペースに合う形へ翻訳して受け取るのが吉です。', tip: 'ポイント：少人数・対等な対話の時間を大切にする' },
+        { cls: 'g-env', icon: '🧭', title: '移動・拠点・環境', body: '年盤の南北（北＝五黄殺・南＝暗剣殺）や歳破の重なりを意識し、大きな移転や長距離移動は時期と月盤を重ねて慎重に設計するのが安心です。普段の作業デスクや車載・携帯まわりの動線を整えるだけでも体感が大きく変わります。', tip: 'ポイント：よく触る道具とスマホの配置をひと拭き＆整理' }
+      ],
+      general: function(pyBase) {
+        const workMap = {
+          1: '新しい企画や役割に軽やかに手を挙げるほど追い風が吹く年。完璧を待たず、まず最初の1歩を試作品にしてみて。',
+          2: '調整役や裏方の丁寧なサポートが信頼を生む年。人の意見をつなぎ、チームの土台を温める動きが吉です。',
+          3: 'アイデア出しや発信・表現が輝く年。楽しみながら進める姿そのものが周囲の協力を引き寄せます。',
+          4: '仕組み化と足場固めの年。ルーチンや手順をシンプルに整えるほど、後半に大きなゆとりが生まれます。',
+          5: '新しいツールや環境・分野を試すことで突破口が開く年。身軽なフットワークで選択肢を広げましょう。',
+          6: '身近な人の役に立つ工夫や、既存サービスの質を高める改善が評価される年。誠実な対応が実を結びます。',
+          7: '専門知識の深掘りやリサーチ・検証に向く年。静かに集中できる時間と環境を確保すると質が上がります。',
+          8: 'これまでの積み重ねを成果・売上・形として受け取る年。遠慮せず提案や決断の場へ出てみてください。',
+          9: '一つのプロジェクトを綺麗にまとめ、不要な工程を手放す年。次のステージに向けた整理整頓が鍵です。'
+        };
+        return [
+          { cls: 'g-work', icon: '💼', title: '仕事・仕組みづくり（働楽）', body: workMap[pyBase] || workMap[4], tip: 'ポイント：無理なく続けられるペースを軸にする' },
+          { cls: 'g-play', icon: '🎨', title: '遊び・創作・趣味（道楽）', body: '役に立つかどうかより「触っていて心が軽くなるか」を基準に。短い時間でも好きな創作やリフレッシュの予定を先に確保しましょう。', tip: 'ポイント：小さな試作やメモを気楽に楽しむ' },
+          { cls: 'g-money', icon: '💰', title: 'お金・マネー・投資', body: '勢いで広げるより、固定費やサブスクの重複を見直して余白を作ると安心。使うお金と残すお金のバランスを月1回チェックすると整います。', tip: 'ポイント：焦って判断せず、観察と整理を優先する' },
+          { cls: 'g-health', icon: '🌿', title: '健康・コンディショニング', body: '頑張りすぎるより、巡りと回復の維持を大切に。深い呼吸や温かい飲み物、短いストレッチなど「途切れない最小単位」の習慣が支えになります。', tip: 'ポイント：7〜8割の余力を残すリズムを意識する' },
+          { cls: 'g-rel', icon: '🤝', title: '人間関係・ご縁', body: '広く浅くより、安心して本音や工夫を交わせる相手との時間を大切に。急な提案はひと呼吸置いて、自分のペースに合うか確認してから返答を。', tip: 'ポイント：心地よい距離感と対等な対話' },
+          { cls: 'g-env', icon: '🧭', title: '移動・拠点・環境', body: '大きな移動や配置換えは時期と体調を見ながら慎重に。まずは毎日使うデスクやスマホの画面、よく触る道具を軽く整えるだけで気分がすっと軽くなります。', tip: 'ポイント：目に入るノイズを1つ減らす' }
+        ];
+      }
+    };
+
     const OMIKUJI_LIST = [
       '今日は「7〜8割できたらOK」でいこう。余白があるほど、いい流れが入ってきます。',
       '温かい飲み物をひと口飲んで、肩の力をふわっと抜いてみてくださいね。',
@@ -931,6 +1043,8 @@
       const tagsEl = document.getElementById('specTags');
       const colorListEl = document.getElementById('colorList');
 
+      const genreEmptyEl = document.getElementById('genreEmptyNotice');
+      const genreListEl = document.getElementById('genreList');
       if (!hasBirth) {
         emptyNotice.style.display = 'block';
         themeEl.style.display = 'none';
@@ -938,6 +1052,8 @@
         document.getElementById('qNum').textContent = '未選択';
         tagsEl.innerHTML = hasBlood ? `<span class="tag">${slot.blood}型</span>` : '<span class="tag">プロフィール未設定</span>';
         colorListEl.innerHTML = '<div class="color-row"><span class="dot" style="background:#e5dacb;"></span><span>生年月日を入力すると、その枠専用のカラーが表示されます。</span></div>';
+        if (genreEmptyEl) genreEmptyEl.style.display = 'block';
+        if (genreListEl) genreListEl.innerHTML = '';
       } else {
         const [y, m, d] = slot.birth.split('-').map(Number);
         const zodiac = getZodiac(m, d);
@@ -970,6 +1086,20 @@
         colorListEl.innerHTML = info.colors.map(
           ([hex, label]) => `<div class="color-row"><span class="dot" style="background:${hex};"></span><span>${label}</span></div>`
         ).join('');
+
+        // ジャンル別カードの描画
+        if (genreEmptyEl) genreEmptyEl.style.display = 'none';
+        if (genreListEl) {
+          const isMainProfile = (slot.birth === '1978-01-28');
+          const items = isMainProfile ? GENRE_THEMES.default4 : GENRE_THEMES.general(pyBase);
+          genreListEl.innerHTML = items.map(g => `
+            <div class="genre-card ${g.cls}">
+              <div class="genre-head"><span>${g.icon}</span><span>${g.title}</span></div>
+              <div class="genre-body">${g.body}</div>
+              <div class="genre-tip">${g.tip}</div>
+            </div>
+          `).join('');
+        }
       }
 
       // チェックリスト（保存枠ごとに個別保存）
