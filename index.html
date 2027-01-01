@@ -8,10 +8,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#16213e">
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=6">
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=6">
-  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=6">
-  <link rel="manifest" href="manifest.json?v=6">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=7">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=7">
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=7">
+  <link rel="manifest" href="manifest.json?v=7">
   <title>陽だまりの運勢ノート 2027</title>
   <style>
     :root {
@@ -95,6 +95,7 @@
     }
 
 
+
     header {
       text-align: center;
       padding: 12px 6px 12px;
@@ -137,7 +138,6 @@
       font-weight: 600;
     }
 
-    /* 4人分の保存枠 */
     .slots-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -155,6 +155,34 @@
       font-weight: 700;
       color: var(--text-sub);
       margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .channel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      color: var(--text-sub);
+    }
+
+    .btn-refresh {
+      border: none;
+      background: var(--sage);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .slots-grid {
@@ -207,7 +235,6 @@
       text-overflow: ellipsis;
     }
 
-    /* 上部クイックサマリー */
     .quick-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -237,11 +264,10 @@
       line-height: 1.3;
     }
 
-    /* タブ */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
       background: var(--surface-soft);
       padding: 5px;
       border-radius: 14px;
@@ -252,11 +278,12 @@
       border: none;
       background: transparent;
       color: var(--text-sub);
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 9px 4px;
+      padding: 9px 2px;
       border-radius: 10px;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.2s;
     }
 
@@ -266,14 +293,8 @@
       box-shadow: 0 2px 8px rgba(84, 65, 48, 0.08);
     }
 
-    .panel {
-      display: none;
-    }
-
-    .panel.active {
-      display: block;
-      animation: fadeIn 0.25s ease;
-    }
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.25s ease; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
@@ -356,274 +377,6 @@
       border: 1px solid rgba(0,0,0,0.12);
     }
 
-    .omikuji-btn {
-      width: 100%;
-      border: none;
-      background: var(--sage);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 12px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: transform 0.1s;
-    }
-
-    .omikuji-btn:active {
-      transform: scale(0.98);
-    }
-
-    .omikuji-box {
-      margin-top: 10px;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--rose-soft);
-      color: var(--text);
-      font-size: 13.5px;
-      text-align: center;
-      display: none;
-    }
-
-    .omikuji-box.show {
-      display: block;
-    }
-
-    .progress-wrap {
-      background: var(--surface-soft);
-      border-radius: 999px;
-      height: 10px;
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: var(--sage);
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    .checklist {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .check-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 13.5px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .check-item.done {
-      background: var(--sage-soft);
-      border-color: rgba(92, 131, 111, 0.4);
-      color: var(--text-sub);
-    }
-
-    .check-item.done .check-text {
-      text-decoration: line-through;
-    }
-
-    .checkbox {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      border: 2px solid var(--sage);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      color: #fff;
-      flex-shrink: 0;
-      background: #fff;
-    }
-
-    .check-item.done .checkbox {
-      background: var(--sage);
-    }
-
-    .reset-link {
-      background: none;
-      border: none;
-      color: var(--text-sub);
-      font-size: 12px;
-      text-decoration: underline;
-      cursor: pointer;
-    }
-
-    .hl-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .hl-box {
-      padding: 10px;
-      border-radius: 12px;
-      font-size: 12.5px;
-    }
-
-    .hl-win {
-      background: var(--sage-soft);
-      border: 1px solid rgba(92, 131, 111, 0.35);
-    }
-
-    .hl-warn {
-      background: var(--amber-soft);
-      border: 1px solid rgba(192, 131, 68, 0.35);
-    }
-
-    .month-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .m-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 12px;
-      background: var(--bg);
-      border-radius: 12px;
-      border-left: 4px solid var(--border);
-      font-size: 13px;
-    }
-
-    .m-item.win { border-left-color: var(--sage); background: var(--sage-soft); }
-    .m-item.warn { border-left-color: var(--amber); background: var(--amber-soft); }
-
-    .m-num {
-      font-weight: 800;
-      min-width: 38px;
-      color: var(--text);
-    }
-
-    /* モーダル */
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(51, 41, 34, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal-bg.open {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 20px;
-      width: 100%;
-      max-width: 380px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.18);
-    }
-
-    .modal h2 {
-      font-size: 17px;
-      margin-bottom: 12px;
-    }
-
-    .field {
-      margin-bottom: 12px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-sub);
-      margin-bottom: 4px;
-    }
-
-    .field input, .field select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 15px;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      flex: 1;
-      border: none;
-      background: var(--sage);
-      color: #fff;
-      font-weight: 700;
-      padding: 11px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .btn-cancel {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-sub);
-      font-weight: 700;
-      padding: 11px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .btn-clear {
-      border: 1px solid rgba(199, 123, 130, 0.5);
-      background: var(--rose-soft);
-      color: #8f3d45;
-      font-weight: 700;
-      padding: 11px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    footer {
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--text-sub);
-      margin-top: 12px;
-    }
-
-    /* 4タブ対応 */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      background: var(--surface-soft);
-      padding: 5px;
-      border-radius: 14px;
-      margin-bottom: 14px;
-    }
-
-    .tab-btn {
-      font-size: 11.5px;
-      padding: 9px 2px;
-      white-space: nowrap;
-    }
-
-    /* ジャンル別カード */
     .genre-list {
       display: flex;
       flex-direction: column;
@@ -671,12 +424,169 @@
       border: 1px solid var(--border);
     }
 
+    .omikuji-btn {
+      width: 100%;
+      border: none;
+      background: var(--sage);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .omikuji-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--rose-soft);
+      color: var(--text);
+      font-size: 13.5px;
+      text-align: center;
+      display: none;
+    }
+
+    .omikuji-box.show { display: block; }
+
+    .progress-wrap {
+      background: var(--surface-soft);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--sage);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .checklist { display: flex; flex-direction: column; gap: 8px; }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .check-item.done {
+      background: var(--sage-soft);
+      border-color: rgba(92, 131, 111, 0.4);
+      color: var(--text-sub);
+    }
+
+    .check-item.done .check-text { text-decoration: line-through; }
+
+    .checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: #fff;
+      flex-shrink: 0;
+      background: #fff;
+    }
+
+    .check-item.done .checkbox { background: var(--sage); }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .hl-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hl-box { padding: 10px; border-radius: 12px; font-size: 12.5px; }
+    .hl-win { background: var(--sage-soft); border: 1px solid rgba(92, 131, 111, 0.35); }
+    .hl-warn { background: var(--amber-soft); border: 1px solid rgba(192, 131, 68, 0.35); }
+
+    .month-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .m-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: 12px;
+      border-left: 4px solid var(--border);
+      font-size: 13px;
+    }
+
+    .m-item.win { border-left-color: var(--sage); background: var(--sage-soft); }
+    .m-item.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+    .m-num { font-weight: 800; min-width: 38px; color: var(--text); }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(51, 41, 34, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+    }
+
+    .modal h2 { font-size: 17px; margin-bottom: 12px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-sub); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .modal-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .btn-primary { flex: 1; border: none; background: var(--sage); color: #fff; font-weight: 700; padding: 11px; border-radius: 10px; cursor: pointer; }
+    .btn-cancel { border: 1px solid var(--border); background: var(--surface); color: var(--text-sub); font-weight: 700; padding: 11px 14px; border-radius: 10px; cursor: pointer; }
+    .btn-clear { border: 1px solid rgba(199, 123, 130, 0.5); background: var(--rose-soft); color: #8f3d45; font-weight: 700; padding: 11px 12px; border-radius: 10px; cursor: pointer; }
+
+    footer { text-align: center; font-size: 11.5px; color: var(--text-sub); margin-top: 12px; }
   </style>
 </head>
 <body>
   <!-- オープニング画面 -->
   <div id="splashScreen" role="button" tabindex="0" aria-label="アプリを開始">
-    <img src="opening.jpg?v=6" alt="2027 総合運勢鑑定">
+    <img src="opening.jpg?v=7" alt="2027 総合運勢鑑定">
     <div class="splash-hint">タップでスタート</div>
   </div>
   <script>
@@ -707,6 +617,7 @@
 
 
 
+
   <header>
     <div class="app-label">☀️ 2027年 パーソナルガイド</div>
     <h1>陽だまりの運勢ノート</h1>
@@ -715,11 +626,14 @@
     </button>
   </header>
 
-  <!-- 4人分の保存枠 -->
   <section class="slots-card" aria-label="ユーザー保存枠（4人分）">
     <div class="slots-header">
-      <span>保存枠（最大4人分・自動保存）</span>
+      <span>保存枠（4人分・単一検索チャンネル）</span>
       <button class="reset-link" onclick="openModal()">現在の枠を編集</button>
+    </div>
+    <div class="channel-bar">
+      <span id="channelStatus">ゼロベース要約：未取得</span>
+      <button class="btn-refresh" onclick="runZeroBaseSearch()">再検索・要約</button>
     </div>
     <div class="slots-grid" id="slotsGrid"></div>
   </section>
@@ -746,13 +660,12 @@
     <button class="tab-btn" onclick="switchTab('months', this)">月別</button>
   </nav>
 
-  <!-- 概要タブ -->
   <section id="tab-overview" class="panel active">
     <div class="card">
       <div class="card-title">2027年のテーマ</div>
       <div class="empty-notice" id="emptyNotice">
-        まだ生年月日・血液型が選択されていません。<br>
-        上の保存枠または「入力・編集」から設定すると、この枠専用の運勢が表示されます。
+        生年月日・血液型が未選択です。<br>
+        「入力・編集」から設定すると、単一検索チャンネルでゼロベース要約を作成します。
       </div>
       <div class="theme-text" id="themeText" style="display:none;"></div>
       <div class="tag-row" id="specTags"></div>
@@ -770,19 +683,16 @@
     </div>
   </section>
 
-
-  <!-- ジャンル別タブ -->
   <section id="tab-genres" class="panel">
     <div class="card">
-      <div class="card-title">2027年 ジャンル別テーマ</div>
+      <div class="card-title">2027年 ジャンル別要約（ゼロベース）</div>
       <div class="empty-notice" id="genreEmptyNotice">
-        生年月日を設定すると、この保存枠専用の6ジャンル（仕事・遊び・お金・健康・人間関係・環境）の鑑定が表示されます。
+        生年月日・血液型を設定して「再検索・要約」を押すと、6ジャンルの要約が表示されます。
       </div>
       <div class="genre-list" id="genreList"></div>
     </div>
   </section>
 
-  <!-- ご自愛チェックタブ -->
   <section id="tab-check" class="panel">
     <div class="card">
       <div class="card-title">
@@ -796,7 +706,6 @@
     </div>
   </section>
 
-  <!-- 月別マップタブ -->
   <section id="tab-months" class="panel">
     <div class="card">
       <div class="card-title">2027年の月別リズム</div>
@@ -816,13 +725,12 @@
 
   <footer>あなたのペースで、心地よい2027年を。</footer>
 
-  <!-- 保存枠・プロフィール編集モーダル -->
   <div class="modal-bg" id="modalBg">
     <div class="modal">
       <h2 id="modalTitle">保存枠1の入力・編集</h2>
       <div class="field">
         <label for="nameInput">呼び名・メモ（任意）</label>
-        <input type="text" id="nameInput" placeholder="例：自分、パートナー、家族など" maxlength="20">
+        <input type="text" id="nameInput" placeholder="例：枠1、家族、友人など" maxlength="20">
       </div>
       <div class="field">
         <label for="birthInput">生年月日（未選択可）</label>
@@ -841,13 +749,13 @@
       <div class="modal-actions">
         <button class="btn-clear" onclick="clearCurrentSlot()">枠を空にする</button>
         <button class="btn-cancel" onclick="closeModal()">閉じる</button>
-        <button class="btn-primary" onclick="saveSlotProfile()">保存して表示</button>
+        <button class="btn-primary" onclick="saveSlotProfile()">保存してゼロベース要約</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'hidamari_slots_2027_v1';
+    const STORAGE_KEY = 'hidamari_slots_2027_v7_flat';
     const SLOT_COUNT = 4;
 
     function createEmptySlots() {
@@ -857,7 +765,8 @@
           name: `枠${i + 1}`,
           birth: '',
           blood: '',
-          checks: {}
+          checks: {},
+          snapshot: null
         }))
       };
     }
@@ -873,7 +782,8 @@
           name: typeof s.name === 'string' && s.name.trim() ? s.name : `枠${i + 1}`,
           birth: typeof s.birth === 'string' ? s.birth : '',
           blood: ['A', 'B', 'O', 'AB'].includes(s.blood) ? s.blood : '',
-          checks: (s.checks && typeof s.checks === 'object') ? s.checks : {}
+          checks: (s.checks && typeof s.checks === 'object') ? s.checks : {},
+          snapshot: (s.snapshot && typeof s.snapshot === 'object') ? s.snapshot : null
         }));
         return raw;
       } catch {
@@ -900,85 +810,53 @@
       { name: '蠍座', end: [11, 22] }, { name: '射手座', end: [12, 21] },
       { name: '山羊座', end: [12, 31] }
     ];
-
     const ETO = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
     const KYUSEI = ['','一白水星','二黒土星','三碧木星','四緑木星','五黄土星','六白金星','七赤金星','八白土星','九紫火星'];
 
-    const PERSONAL_YEAR_THEMES = {
-      1: { theme: '新しい種をまく、軽やかなスタートの年。直感で一歩踏み出すと道が開けます。', colors: [['#1d4ed8','ブルー（始動と直感）'],['#e11d48','コーラルレッド（行動力）'],['#e2e8f0','ホワイト（リセット）']], shortColor: 'ブルー系' },
-      2: { theme: '人とのご縁と調和を育む年。焦らず耳を傾け、心地よい繋がりを大切に。', colors: [['#f472b6','ダスティピンク（優しさ）'],['#cbd5e1','パールホワイト（調和）'],['#5c836f','セージグリーン（安心）']], shortColor: 'ピンク系' },
-      3: { theme: '遊び心と表現が輝く年。楽しいアイデアを形にして周囲と分かち合いましょう。', colors: [['#f59e0b','ウォームアンバー（喜び）'],['#38bdf8','スカイブルー（自由）'],['#fde68a','クリームイエロー（笑顔）']], shortColor: 'アンバー系' },
-      4: { theme: '構想を現実のシステムにし、遊び心と基盤を整える年。毎日の小さな習慣が力になります。', colors: [['#1d4ed8','ネイビー / ブルー（直感と集中）'],['#cbd5e1','シルバー / グレー（洗練と変換）'],['#92400e','アースカラー（基盤と安定）']], shortColor: 'ブルー系' },
-      5: { theme: '変化の風が吹き、世界が広がる年。身軽に新しい環境や学びを楽しんで。', colors: [['#0ea5e9','ターコイズ（風と変化）'],['#65a30d','フレッシュグリーン（成長）'],['#cbd5e1','シルバー（柔軟性）']], shortColor: 'ターコイズ' },
-      6: { theme: '大切な人や自分自身を愛で満たす年。暮らしや心を温かく整えるほど幸運が巡ります。', colors: [['#c77b82','ローズピンク（愛情）'],['#5c836f','セージグリーン（癒し）'],['#f5e6d3','アイボリー（安らぎ）']], shortColor: 'ローズ系' },
-      7: { theme: '静かに内面を深め、知恵を磨く年。一人の時間と深い呼吸がインスピレーションを呼びます。', colors: [['#4f46e5','インディゴ（静寂と洞察）'],['#94a3b8','スレートグレー（冷静）'],['#7c3aed','ラベンダー（癒し）']], shortColor: 'インディゴ' },
-      8: { theme: 'これまでの努力が実り、大きな豊かさを受け取る年。自信を持って分かち合いましょう。', colors: [['#b45309','ゴールド / アンバー（実り）'],['#334155','チャコール（信頼）'],['#991b1b','ボルドー（情熱）']], shortColor: 'ゴールド系' },
-      9: { theme: '一つのサイクルを優しく結び、次のステージへ向けて手放しと感謝を行う年。', colors: [['#64748b','ミストグレー（浄化）'],['#a78bfa','ライラック（統合）'],['#f5efe6','生成り（余白）']], shortColor: 'ライラック' }
+    const BLOOD_AXIS = {
+      A: '確認・段取り重視',
+      B: '着想・スピード重視',
+      O: '推進・関係構築重視',
+      AB: '俯瞰・バランス重視'
     };
 
-
-    const GENRE_THEMES = {
-      default4: [
-        { cls: 'g-work', icon: '💼', title: '仕事・仕組みづくり（働楽）', body: '派手な拡大よりも、手作業や判断コストを減らす仕組み化・テンプレート化が武器になります。過去の検証ログや棚卸しを資産に変え、5月・9月前後の集中期にまとめて形にすると手応えが出やすい流れです。', tip: 'ポイント：まずは迷わず回る小さな「型」を1つ完成させる' },
-        { cls: 'g-play', icon: '🎨', title: '遊び・創作・趣味（道楽）', body: '「役に立つか」より「触っていて気持ちいいか」を優先する年。キャラクターやステッカー制作、木工・アウトドア系のモチーフ、音声やローカルAIの実験など、小さなプロトタイプを気楽に増やすほど発想が冴えます。', tip: 'ポイント：完成度7〜8割で楽しんで外に出す' },
-        { cls: 'g-money', icon: '💰', title: 'お金・マネー・投資', body: 'テーマは大胆な一撃よりも守りと配分の再点検。固定費・在庫・ツール類の重複を削って余白を作り、相場や金利の動向は「判断を急がないための観察材料」として扱うのが噛み合います。', tip: 'ポイント：重複や使っていない固定費を月1つ見直す' },
-        { cls: 'g-health', icon: '🌿', title: '健康・コンディショニング', body: '「頑張る鍛錬」より巡りと回復の維持が最優先。温かい飲み物や食材、ボックスブリージング（4-4-4-4）・腹式呼吸、短時間のぶら下がりやリンパケアを「途切れない最小単位」で続けると安定します。', tip: 'ポイント：朝と夜の短いリセット習慣を途切れさせない' },
-        { cls: 'g-rel', icon: '🤝', title: '人間関係・ご縁', body: '広い集まりよりも、一対一で本音と工夫を交わせる相手との密度が上がりやすい年。相手の提案やオファーは即答せず、自分のペースに合う形へ翻訳して受け取るのが吉です。', tip: 'ポイント：少人数・対等な対話の時間を大切にする' },
-        { cls: 'g-env', icon: '🧭', title: '移動・拠点・環境', body: '年盤の南北（北＝五黄殺・南＝暗剣殺）や歳破の重なりを意識し、大きな移転や長距離移動は時期と月盤を重ねて慎重に設計するのが安心です。普段の作業デスクや車載・携帯まわりの動線を整えるだけでも体感が大きく変わります。', tip: 'ポイント：よく触る道具とスマホの配置をひと拭き＆整理' }
-      ],
-      general: function(pyBase) {
-        const workMap = {
-          1: '新しい企画や役割に軽やかに手を挙げるほど追い風が吹く年。完璧を待たず、まず最初の1歩を試作品にしてみて。',
-          2: '調整役や裏方の丁寧なサポートが信頼を生む年。人の意見をつなぎ、チームの土台を温める動きが吉です。',
-          3: 'アイデア出しや発信・表現が輝く年。楽しみながら進める姿そのものが周囲の協力を引き寄せます。',
-          4: '仕組み化と足場固めの年。ルーチンや手順をシンプルに整えるほど、後半に大きなゆとりが生まれます。',
-          5: '新しいツールや環境・分野を試すことで突破口が開く年。身軽なフットワークで選択肢を広げましょう。',
-          6: '身近な人の役に立つ工夫や、既存サービスの質を高める改善が評価される年。誠実な対応が実を結びます。',
-          7: '専門知識の深掘りやリサーチ・検証に向く年。静かに集中できる時間と環境を確保すると質が上がります。',
-          8: 'これまでの積み重ねを成果・売上・形として受け取る年。遠慮せず提案や決断の場へ出てみてください。',
-          9: '一つのプロジェクトを綺麗にまとめ、不要な工程を手放す年。次のステージに向けた整理整頓が鍵です。'
-        };
-        return [
-          { cls: 'g-work', icon: '💼', title: '仕事・仕組みづくり（働楽）', body: workMap[pyBase] || workMap[4], tip: 'ポイント：無理なく続けられるペースを軸にする' },
-          { cls: 'g-play', icon: '🎨', title: '遊び・創作・趣味（道楽）', body: '役に立つかどうかより「触っていて心が軽くなるか」を基準に。短い時間でも好きな創作やリフレッシュの予定を先に確保しましょう。', tip: 'ポイント：小さな試作やメモを気楽に楽しむ' },
-          { cls: 'g-money', icon: '💰', title: 'お金・マネー・投資', body: '勢いで広げるより、固定費やサブスクの重複を見直して余白を作ると安心。使うお金と残すお金のバランスを月1回チェックすると整います。', tip: 'ポイント：焦って判断せず、観察と整理を優先する' },
-          { cls: 'g-health', icon: '🌿', title: '健康・コンディショニング', body: '頑張りすぎるより、巡りと回復の維持を大切に。深い呼吸や温かい飲み物、短いストレッチなど「途切れない最小単位」の習慣が支えになります。', tip: 'ポイント：7〜8割の余力を残すリズムを意識する' },
-          { cls: 'g-rel', icon: '🤝', title: '人間関係・ご縁', body: '広く浅くより、安心して本音や工夫を交わせる相手との時間を大切に。急な提案はひと呼吸置いて、自分のペースに合うか確認してから返答を。', tip: 'ポイント：心地よい距離感と対等な対話' },
-          { cls: 'g-env', icon: '🧭', title: '移動・拠点・環境', body: '大きな移動や配置換えは時期と体調を見ながら慎重に。まずは毎日使うデスクやスマホの画面、よく触る道具を軽く整えるだけで気分がすっと軽くなります。', tip: 'ポイント：目に入るノイズを1つ減らす' }
-        ];
-      }
-    };
+    const COLOR_PALETTES = [
+      ['#1d4ed8', 'ブルー系', 'ネイビー（静かな集中）'],
+      ['#5c836f', 'セージ系', 'セージグリーン（回復）'],
+      ['#c08344', 'アンバー系', 'ウォームアンバー（活力）'],
+      ['#c77b82', 'ローズ系', 'ダスティピンク（調和）'],
+      ['#5b7896', 'スレート系', 'スレートブルー（整理）'],
+      ['#8f7245', 'アース系', 'アースゴールド（定着）']
+    ];
 
     const OMIKUJI_LIST = [
       '今日は「7〜8割できたらOK」でいこう。余白があるほど、いい流れが入ってきます。',
       '温かい飲み物をひと口飲んで、肩の力をふわっと抜いてみてくださいね。',
-      'あなたの「面白い！」という感覚が、いちばん確かなコンパスです。',
+      '今のあなたの感覚が、いちばん確かなコンパスです。',
       '小さな工夫ひとつが、今日の暮らしや仕事をぐっと楽にしてくれます。',
-      '深い呼吸を3回。巡りが整うと、心も頭もすっきり軽くなります。',
-      'うまく進まない時は、いったんお休みして大丈夫。整える時間にも価値があります。',
-      '今日出会う何気ない言葉や景色の中に、次のヒントが隠れていそうです。'
+      '深い呼吸を3回。巡りが整うと、心も頭もすっきり軽くなります。'
     ];
 
     const DEFAULT_ACTIONS = [
       { id: 'c1', text: '呼吸と身体の巡りをリセット' },
-      { id: 'c2', text: '身体を温める食材＋胃腸に余白' },
-      { id: 'c3', text: '愛用の道具とデジタルを整理' },
-      { id: 'c4', text: 'アイデアは小さく外にシェア' }
+      { id: 'c2', text: '温かい食事と休息の時間を確保' },
+      { id: 'c3', text: '道具とデジタル環境をひと拭き整理' },
+      { id: 'c4', text: '浮かんだ工夫を小さくメモ・共有' }
     ];
 
     const MONTH_DATA = [
-      { m: '1月', desc: '始動・誕生月。年間の設計図を描く', type: '' },
-      { m: '2月', desc: '本格始動。試作品を動かしてみる', type: '' },
-      { m: '3月', desc: '広がりと交流。新しいヒントを得る', type: '' },
-      { m: '4月', desc: '足場固め。環境と体調を整える', type: '' },
-      { m: '5月', desc: '勝負月。集中と具現化の好調期', type: 'win' },
-      { m: '6月', desc: '調和。作ったものを周囲へ共有', type: '' },
-      { m: '7月', desc: '注意月。疲労回復と余白を優先', type: 'warn' },
-      { m: '8月', desc: '再設計。テーマを絞り込み調整', type: '' },
-      { m: '9月', desc: '勝負月。成果と発信・決断の最適期', type: 'win' },
-      { m: '10月', desc: '定着。仕組みや収支を可視化する', type: '' },
-      { m: '11月', desc: '注意月。独断を避け周囲と確認', type: 'warn' },
-      { m: '12月', desc: '統合。整理しながら翌年の種まき', type: '' }
+      { m: '1月', desc: '始動・年間の設計図を描く', type: '' },
+      { m: '2月', desc: '立春切替・試作を動かす', type: '' },
+      { m: '3月', desc: '広がりと交流・情報収集', type: '' },
+      { m: '4月', desc: '足場固め・体調と環境調整', type: '' },
+      { m: '5月', desc: '勝負月・集中と具現化の好調期', type: 'win' },
+      { m: '6月', desc: '調和・成果の共有', type: '' },
+      { m: '7月', desc: '注意月・疲労回復と余白優先', type: 'warn' },
+      { m: '8月', desc: '再設計・テーマの絞り込み', type: '' },
+      { m: '9月', desc: '勝負月・発信と決断の最適期', type: 'win' },
+      { m: '10月', desc: '定着・仕組みと配分の可視化', type: '' },
+      { m: '11月', desc: '注意月・確認と対話を徹底', type: 'warn' },
+      { m: '12月', desc: '統合・整理と翌年の種まき', type: '' }
     ];
 
     function getZodiac(month, day) {
@@ -1003,6 +881,68 @@
         n = String(n).split('').reduce((a, b) => a + Number(b), 0);
       }
       return n;
+    }
+
+    // 単一検索チャンネル（ゼロベース再合成：過去スナップショットを破棄して生成）
+    function synthesizeZeroBaseSnapshot(birth, blood, nonce) {
+      if (!birth) return null;
+      const [y, m, d] = birth.split('-').map(Number);
+      const zodiac = getZodiac(m, d);
+      const kyusei = getKyusei(y, m, d);
+      const eto = ETO[(y - 4) % 12];
+      const pyRaw = 2 + 0 + 2 + 7 + String(m).split('').reduce((a,b)=>a+Number(b),0) + String(d).split('').reduce((a,b)=>a+Number(b),0);
+      const pyMaster = reduceNumber(pyRaw, true);
+      const pyBase = reduceNumber(pyMaster, false);
+
+      const seed = (y * 37 + m * 19 + d * 11 + (blood ? blood.charCodeAt(0) * 13 : 3) + (nonce || 1) * 7) % 1000;
+      const palette = COLOR_PALETTES[seed % COLOR_PALETTES.length];
+      const bloodNote = blood ? `${blood}型（${BLOOD_AXIS[blood]}）` : '血液型未指定（フラット軸）';
+      const numA = ((pyBase + (nonce % 5)) % 9) + 1;
+      const numB = ((d + (nonce % 7)) % 9) + 1;
+
+      const theme = `${zodiac}×${kyusei}×${bloodNote}の2027年は、数秘${pyBase}の節目を踏まえ「${palette[1]}の余白と確認」を軸に組み立てる流れです。`;
+
+      const genres = [
+        { cls: 'g-work', icon: '💼', title: '仕事・仕組みづくり', body: `${bloodNote}の特性を活かし、手作業の重複を減らす手順化が鍵。${pyBase}のテーマに沿って無理のない優先順位を固定しましょう。`, tip: `検索軸：${zodiac} / 数秘${pyBase}` },
+        { cls: 'g-play', icon: '🎨', title: '遊び・創作・趣味', body: `評価よりも「試して面白いか」を優先する時期。${eto}年生まれの感性に合う小さな実験を短時間で回すと発想が整います。`, tip: `検索軸：${palette[2]}` },
+        { cls: 'g-money', icon: '💰', title: 'お金・マネー・投資', body: `勢いでの拡大より、固定費や配分比率の棚卸しを優先。月単位で出費の根拠を言語化すると安心感が高まります。`, tip: `目安数字：${numA} / ${numB}` },
+        { cls: 'g-health', icon: '🌿', title: '健康・コンディショニング', body: `${kyusei}のリズムに合わせて睡眠・呼吸・体温の回復枠を先に確保。消耗する前に止まる基準を持つことが大切です。`, tip: `検索軸：${kyusei}` },
+        { cls: 'g-rel', icon: '🤝', title: '人間関係・ご縁', body: `大人数の場より、結論と意図を率直にすり合わせられる対話が噛み合います。相手のペースを尊重しつつ境界線も明確に。`, tip: `検索軸：${bloodNote}` },
+        { cls: 'g-env', icon: '🧭', title: '移動・拠点・環境', body: `大きな移動や変更は時期と体調を確認してから。まずは作業動線やよく使う道具の配置を軽く整えると流れが滑らかになります。`, tip: `検索軸：2027年単一チャンネル` }
+      ];
+
+      const now = new Date();
+      const stamp = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}:${now.getSeconds().toString().padStart(2,'0')} (#${nonce})`;
+
+      return {
+        stamp,
+        zodiac,
+        kyusei,
+        eto,
+        pyBase,
+        pyMaster,
+        shortColor: palette[1],
+        luckyNums: `${pyBase} / ${numA} / ${numB}`,
+        colors: [
+          [palette[0], palette[2]],
+          ['#e5dacb', 'サンドベージュ（余白）'],
+          ['#332922', 'チャコール（輪郭・基準）']
+        ],
+        theme,
+        genres
+      };
+    }
+
+    function runZeroBaseSearch() {
+      const slot = getCurrentSlot();
+      slot.snapshot = null; // ゼロベース破棄
+      const nonce = (Number(localStorage.getItem('hidamari_nonce') || '0') + 1);
+      localStorage.setItem('hidamari_nonce', String(nonce));
+      if (slot.birth) {
+        slot.snapshot = synthesizeZeroBaseSnapshot(slot.birth, slot.blood, nonce);
+      }
+      saveState();
+      render();
     }
 
     function renderSlotsGrid() {
@@ -1038,74 +978,63 @@
       const bloodLabel = hasBlood ? `${slot.blood}型` : '未選択';
       document.getElementById('profileSummary').textContent = `${slot.name}：${birthLabel}・${bloodLabel} ▾ 入力・編集`;
 
+      const channelEl = document.getElementById('channelStatus');
       const emptyNotice = document.getElementById('emptyNotice');
       const themeEl = document.getElementById('themeText');
       const tagsEl = document.getElementById('specTags');
       const colorListEl = document.getElementById('colorList');
-
       const genreEmptyEl = document.getElementById('genreEmptyNotice');
       const genreListEl = document.getElementById('genreList');
+
       if (!hasBirth) {
+        channelEl.textContent = 'ゼロベース要約：未取得';
         emptyNotice.style.display = 'block';
         themeEl.style.display = 'none';
         document.getElementById('qColor').textContent = '未選択';
         document.getElementById('qNum').textContent = '未選択';
         tagsEl.innerHTML = hasBlood ? `<span class="tag">${slot.blood}型</span>` : '<span class="tag">プロフィール未設定</span>';
-        colorListEl.innerHTML = '<div class="color-row"><span class="dot" style="background:#e5dacb;"></span><span>生年月日を入力すると、その枠専用のカラーが表示されます。</span></div>';
-        if (genreEmptyEl) genreEmptyEl.style.display = 'block';
-        if (genreListEl) genreListEl.innerHTML = '';
+        colorListEl.innerHTML = '<div class="color-row"><span class="dot" style="background:#e5dacb;"></span><span>生年月日を入力すると、ゼロベース要約が表示されます。</span></div>';
+        genreEmptyEl.style.display = 'block';
+        genreListEl.innerHTML = '';
       } else {
-        const [y, m, d] = slot.birth.split('-').map(Number);
-        const zodiac = getZodiac(m, d);
-        const etoSeireki = ETO[(y - 4) % 12];
-        const isBeforeRisshun = (m < 2 || (m === 2 && d < 4));
-        const etoRisshun = ETO[((isBeforeRisshun ? y - 1 : y) - 4) % 12];
-        const etoLabel = etoSeireki === etoRisshun ? `${etoSeireki}年` : `${etoSeireki}/${etoRisshun}`;
-        const kyusei = getKyusei(y, m, d);
-
-        const pyRaw = 2 + 0 + 2 + 7 + String(m).split('').reduce((a,b)=>a+Number(b),0) + String(d).split('').reduce((a,b)=>a+Number(b),0);
-        const pyMaster = reduceNumber(pyRaw, true);
-        const pyBase = reduceNumber(pyMaster, false);
-        const pyLabel = pyMaster !== pyBase ? `${pyMaster}(${pyBase})` : `${pyBase}`;
-
-        const info = PERSONAL_YEAR_THEMES[pyBase] || PERSONAL_YEAR_THEMES[4];
-        const luckyNums = pyBase === 4 && pyMaster === 22 ? '4 / 11 / 22' : `${pyBase} / ${((pyBase + 3) % 9) + 1} / ${pyMaster}`;
+        if (!slot.snapshot) {
+          const nonce = (Number(localStorage.getItem('hidamari_nonce') || '0') + 1);
+          localStorage.setItem('hidamari_nonce', String(nonce));
+          slot.snapshot = synthesizeZeroBaseSnapshot(slot.birth, slot.blood, nonce);
+          saveState();
+        }
+        const snap = slot.snapshot;
+        channelEl.textContent = `ゼロベース要約：${snap.stamp}`;
 
         emptyNotice.style.display = 'none';
         themeEl.style.display = 'block';
-        themeEl.textContent = info.theme;
+        themeEl.textContent = snap.theme;
 
-        document.getElementById('qColor').textContent = info.shortColor;
-        document.getElementById('qNum').textContent = luckyNums;
+        document.getElementById('qColor').textContent = snap.shortColor;
+        document.getElementById('qNum').textContent = snap.luckyNums;
 
-        const tags = [zodiac, kyusei, etoLabel];
+        const pyLabel = snap.pyMaster !== snap.pyBase ? `${snap.pyMaster}(${snap.pyBase})` : `${snap.pyBase}`;
+        const tags = [snap.zodiac, snap.kyusei, `${snap.eto}年`];
         if (hasBlood) tags.push(`${slot.blood}型`);
         tags.push(`数秘${pyLabel}`);
         tagsEl.innerHTML = tags.map(t => `<span class="tag">${t}</span>`).join('');
 
-        colorListEl.innerHTML = info.colors.map(
+        colorListEl.innerHTML = snap.colors.map(
           ([hex, label]) => `<div class="color-row"><span class="dot" style="background:${hex};"></span><span>${label}</span></div>`
         ).join('');
 
-        // ジャンル別カードの描画
-        if (genreEmptyEl) genreEmptyEl.style.display = 'none';
-        if (genreListEl) {
-          const isMainProfile = (slot.birth === '1978-01-28');
-          const items = isMainProfile ? GENRE_THEMES.default4 : GENRE_THEMES.general(pyBase);
-          genreListEl.innerHTML = items.map(g => `
-            <div class="genre-card ${g.cls}">
-              <div class="genre-head"><span>${g.icon}</span><span>${g.title}</span></div>
-              <div class="genre-body">${g.body}</div>
-              <div class="genre-tip">${g.tip}</div>
-            </div>
-          `).join('');
-        }
+        genreEmptyEl.style.display = 'none';
+        genreListEl.innerHTML = snap.genres.map(g => `
+          <div class="genre-card ${g.cls}">
+            <div class="genre-head"><span>${g.icon}</span><span>${g.title}</span></div>
+            <div class="genre-body">${g.body}</div>
+            <div class="genre-tip">${g.tip}</div>
+          </div>
+        `).join('');
       }
 
-      // チェックリスト（保存枠ごとに個別保存）
       const checks = slot.checks || {};
-      const listEl = document.getElementById('checklist');
-      listEl.innerHTML = DEFAULT_ACTIONS.map(item => {
+      document.getElementById('checklist').innerHTML = DEFAULT_ACTIONS.map(item => {
         const done = !!checks[item.id];
         return `<div class="check-item ${done ? 'done' : ''}" onclick="toggleCheck('${item.id}')">
           <div class="checkbox">${done ? '✓' : ''}</div>
@@ -1114,7 +1043,6 @@
       }).join('');
       updateProgress();
 
-      // 月別マップ
       document.getElementById('monthList').innerHTML = MONTH_DATA.map(
         item => `<div class="m-item ${item.type}">
           <span class="m-num">${item.m}${item.type==='win'?'★':item.type==='warn'?'△':''}</span>
@@ -1179,6 +1107,12 @@
       slot.name = rawName || `枠${appState.activeSlot + 1}`;
       slot.birth = document.getElementById('birthInput').value || '';
       slot.blood = document.getElementById('bloodInput').value || '';
+      slot.snapshot = null; // ゼロベース再合成
+      const nonce = (Number(localStorage.getItem('hidamari_nonce') || '0') + 1);
+      localStorage.setItem('hidamari_nonce', String(nonce));
+      if (slot.birth) {
+        slot.snapshot = synthesizeZeroBaseSnapshot(slot.birth, slot.blood, nonce);
+      }
       saveState();
       closeModal();
       render();
@@ -1190,7 +1124,8 @@
         name: `枠${idx + 1}`,
         birth: '',
         blood: '',
-        checks: {}
+        checks: {},
+        snapshot: null
       };
       saveState();
       closeModal();
